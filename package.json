@@ -1,0 +1,9 @@
+{
+  "name": "github-contribution-graph-art-generator",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "cd get-commit-graph && npm start",
+    "setup-backend": "cd get-commit-graph && npm install"
+  }
+}

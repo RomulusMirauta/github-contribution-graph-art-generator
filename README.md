@@ -13,3 +13,13 @@ GitHub Contribution Graph Art Generator
 ### Tips
 * You should do this on a computer you already have your git and github credentials setup on
 * Dont want the art anymore? Just delete the repo.
+
+### GitHub graph proxy server
+To fetch a real GitHub contribution graph from the app, run the backend proxy from the project root:
+
+```bash
+npm run setup-backend
+npm start
+```
+
+This starts the proxy on `http://localhost:3001` and allows the `Show Current GitHub Graph` button to work correctly.

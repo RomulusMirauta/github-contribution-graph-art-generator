@@ -1,15 +1,20 @@
-// Helper to fetch GitHub contribution graph SVG
+// Helper to fetch GitHub contribution graph SVG through the local proxy
+const GITHUB_GRAPH_PROXY = 'http://localhost:3001/api/github-graph';
 async function fetchGitHubGraph(username) {
-  const url = `https://github.com/users/${username}/contributions`;
+  const url = `${GITHUB_GRAPH_PROXY}/${encodeURIComponent(username)}`;
   try {
     const response = await fetch(url);
-    if (!response.ok) throw new Error('Network response was not ok');
-    const html = await response.text();
-    // Extract SVG from the HTML
-    const match = html.match(/<svg[\s\S]*?<\/svg>/);
-    return match ? match[0] : null;
+    const text = await response.text();
+    if (!response.ok) {
+      return { error: text || response.statusText };
+    }
+    const match = text.match(/<svg[\s\S]*?<\/svg>/);
+    if (match) {
+      return { svg: match[0] };
+    }
+    return { error: 'Contribution graph not found in response.' };
   } catch (e) {
-    return null;
+    return { error: e.message || 'Network error while fetching GitHub graph' };
   }
 }
 
@@ -31,11 +36,11 @@ document.addEventListener('DOMContentLoaded', function() {
         toggleBtn.textContent = 'Show Art';
         savedArt = graphDiv.innerHTML;
         graphDiv.innerHTML = '<div style="color:#aaa;padding:1em;">Loading GitHub graph...</div>';
-        const svg = await fetchGitHubGraph(username);
-        if (svg) {
-          graphDiv.innerHTML = svg;
+        const result = await fetchGitHubGraph(username);
+        if (result.svg) {
+          graphDiv.innerHTML = result.svg;
         } else {
-          graphDiv.innerHTML = '<div style="color:#f66;padding:1em;">Could not load GitHub graph for user: ' + username + '</div>';
+          graphDiv.innerHTML = '<div style="color:#f66;padding:1em;">Could not load GitHub graph for user: ' + username + '<br>' + (result.error || 'Unknown error') + '</div>';
         }
         showingGitHubGraph = true;
       } else {
