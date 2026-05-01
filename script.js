@@ -1,21 +1,8 @@
-// Helper to fetch GitHub contribution graph SVG through the local proxy
+// Local proxy endpoint for GitHub contribution SVG
 const GITHUB_GRAPH_PROXY = 'http://localhost:3001/api/github-graph';
-async function fetchGitHubGraph(username) {
-  const url = `${GITHUB_GRAPH_PROXY}/${encodeURIComponent(username)}`;
-  try {
-    const response = await fetch(url);
-    const text = await response.text();
-    if (!response.ok) {
-      return { error: text || response.statusText };
-    }
-    const match = text.match(/<svg[\s\S]*?<\/svg>/);
-    if (match) {
-      return { svg: match[0] };
-    }
-    return { error: 'Contribution graph not found in response.' };
-  } catch (e) {
-    return { error: e.message || 'Network error while fetching GitHub graph' };
-  }
+
+function getGitHubGraphUrl(username) {
+  return `${GITHUB_GRAPH_PROXY}/${encodeURIComponent(username)}`;
 }
 
 // Toggle between art and GitHub graph
@@ -36,12 +23,26 @@ document.addEventListener('DOMContentLoaded', function() {
         toggleBtn.textContent = 'Show Art';
         savedArt = graphDiv.innerHTML;
         graphDiv.innerHTML = '<div style="color:#aaa;padding:1em;">Loading GitHub graph...</div>';
-        const result = await fetchGitHubGraph(username);
-        if (result.svg) {
-          graphDiv.innerHTML = result.svg;
-        } else {
-          graphDiv.innerHTML = '<div style="color:#f66;padding:1em;">Could not load GitHub graph for user: ' + username + '<br>' + (result.error || 'Unknown error') + '</div>';
+
+        const response = await fetch(getGitHubGraphUrl(username));
+        const text = await response.text();
+        if (!response.ok) {
+          graphDiv.innerHTML = '<div style="color:#f66;padding:1em;">Could not load GitHub graph for user: ' + username + '.<br>' + text + '</div>';
+          toggleBtn.textContent = 'Show Current GitHub Graph';
+          showingGitHubGraph = false;
+          return;
         }
+
+        const match = text.match(/<svg[\s\S]*?<\/svg>/i);
+        if (match) {
+          graphDiv.innerHTML = match[0];
+        } else {
+          graphDiv.innerHTML = '<div style="color:#f66;padding:1em;">Could not parse SVG from proxy response. Response content:<br><pre style="color:#f66; white-space: pre-wrap;">' + text.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</pre></div>';
+          toggleBtn.textContent = 'Show Current GitHub Graph';
+          showingGitHubGraph = false;
+          return;
+        }
+
         showingGitHubGraph = true;
       } else {
         toggleBtn.textContent = 'Show Current GitHub Graph';
@@ -98,15 +99,31 @@ document.addEventListener('DOMContentLoaded', function() {
   const darkLink = document.querySelector('link[href="dark.css"]');
   let darkMode = true;
   if (themeToggle && darkLink) {
+    const pens = document.querySelectorAll('.pen');
+    // Store original light colors on load
+    const originalColors = {};
+    pens.forEach(function(pen, idx) {
+      originalColors[idx] = pen.dataset.color;
+    });
+
     themeToggle.addEventListener('click', function() {
       darkMode = !darkMode;
       if (darkMode) {
         darkLink.disabled = false;
         themeToggle.textContent = 'Switch to Light Theme';
+        // Use dark theme colors
+        pens.forEach(function(pen) {
+          pen.dataset.color = pen.dataset.colorDark;
+        });
       } else {
         darkLink.disabled = true;
         themeToggle.textContent = 'Switch to Dark Theme';
+        // Use light theme colors
+        pens.forEach(function(pen, idx) {
+          pen.dataset.color = originalColors[idx];
+        });
       }
+      setPenColors();
     });
     // Set initial button text
     themeToggle.textContent = darkLink.disabled ? 'Switch to Dark Theme' : 'Switch to Light Theme';

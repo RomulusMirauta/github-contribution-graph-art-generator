@@ -38,7 +38,7 @@ pre, code {
 
 /* Override pixel background for dark mode, but allow pen colors to show */
 .pixel {
-    background-color: #23272b !important;
+    background-color: #23272b;
     border: 1px solid #444 !important;
 }
 
@@ -47,10 +47,82 @@ svg rect, .contribution-graph rect {
     stroke: #444 !important;
 }
 
-/* Custom grid styling if needed */
-.grid {
-    background: #23272b;
+/* SVG text and styling for GitHub graph in dark mode */
+svg text {
+    fill: #e0e0e0 !important;
+    color: #e0e0e0 !important;
 }
+
+svg {
+    background: #181a1b !important;
+}
+
+svg g {
+    color: #e0e0e0 !important;
+}
+
+/* Handle all contribution colors - both fill attribute and style attribute variations */
+svg rect {
+    stroke: #444 !important;
+}
+
+/* Only target contribution grid rects, not legend */
+svg g:not(.legend) rect,
+svg rect:not([data-legend]) {
+    stroke: #444 !important;
+}
+
+/* Light gray for empty days - remap to dark */
+svg g:not(.legend) rect[fill="#ebedf0"],
+svg g:not(.legend) rect[fill="#EBEDF0"],
+svg rect:not([data-legend])[fill="#ebedf0"],
+svg rect:not([data-legend])[fill="#EBEDF0"] {
+    fill: #0d1117 !important;
+}
+
+/* Light green - remap to darkest */
+svg g:not(.legend) rect[fill="#c6e48b"],
+svg g:not(.legend) rect[fill="#C6E48B"],
+svg rect:not([data-legend])[fill="#c6e48b"],
+svg rect:not([data-legend])[fill="#C6E48B"] {
+    fill: #196127 !important;
+}
+
+/* Medium green - remap to dark */
+svg g:not(.legend) rect[fill="#7bc96f"],
+svg g:not(.legend) rect[fill="#7BC96F"],
+svg rect:not([data-legend])[fill="#7bc96f"],
+svg rect:not([data-legend])[fill="#7BC96F"] {
+    fill: #239a3b !important;
+}
+
+/* Dark green - remap to medium */
+svg g:not(.legend) rect[fill="#239a3b"],
+svg g:not(.legend) rect[fill="#239A3B"],
+svg rect:not([data-legend])[fill="#239a3b"],
+svg rect:not([data-legend])[fill="#239A3B"] {
+    fill: #7bc96f !important;
+}
+
+/* Darkest green - remap to brightest green */
+svg g:not(.legend) rect[fill="#196127"],
+svg rect:not([data-legend])[fill="#196127"] {
+    fill: #c6e48b !important;
+}
+
+/* Fallback for any rect with data-level attribute (GitHub's style) - exclude legend */
+svg g:not(.legend) rect[data-level="0"],
+svg rect:not([data-legend])[data-level="0"] { fill: #0d1117 !important; }
+svg g:not(.legend) rect[data-level="1"],
+svg rect:not([data-legend])[data-level="1"] { fill: #196127 !important; }
+svg g:not(.legend) rect[data-level="2"],
+svg rect:not([data-legend])[data-level="2"] { fill: #239a3b !important; }
+svg g:not(.legend) rect[data-level="3"],
+svg rect:not([data-legend])[data-level="3"] { fill: #7bc96f !important; }
+svg g:not(.legend) rect[data-level="4"],
+svg rect:not([data-legend])[data-level="4"] { fill: #c6e48b !important; }
+
+
 
 /* Adjust link colors */
 a {
