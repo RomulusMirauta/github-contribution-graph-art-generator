@@ -1,3 +1,51 @@
+// Helper to fetch GitHub contribution graph SVG
+async function fetchGitHubGraph(username) {
+  const url = `https://github.com/users/${username}/contributions`;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Network response was not ok');
+    const html = await response.text();
+    // Extract SVG from the HTML
+    const match = html.match(/<svg[\s\S]*?<\/svg>/);
+    return match ? match[0] : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+// Toggle between art and GitHub graph
+let showingGitHubGraph = false;
+let savedArt = null;
+document.addEventListener('DOMContentLoaded', function() {
+  // ...existing code...
+  const toggleBtn = document.getElementById('toggle-github-graph');
+  const graphDiv = document.getElementById('graph');
+  if (toggleBtn && graphDiv) {
+    toggleBtn.addEventListener('click', async function() {
+      const username = document.getElementById('github_login').value.trim();
+      if (!showingGitHubGraph) {
+        if (!username) {
+          alert('Please enter a GitHub username.');
+          return;
+        }
+        toggleBtn.textContent = 'Show Art';
+        savedArt = graphDiv.innerHTML;
+        graphDiv.innerHTML = '<div style="color:#aaa;padding:1em;">Loading GitHub graph...</div>';
+        const svg = await fetchGitHubGraph(username);
+        if (svg) {
+          graphDiv.innerHTML = svg;
+        } else {
+          graphDiv.innerHTML = '<div style="color:#f66;padding:1em;">Could not load GitHub graph for user: ' + username + '</div>';
+        }
+        showingGitHubGraph = true;
+      } else {
+        toggleBtn.textContent = 'Show Current GitHub Graph';
+        if (savedArt !== null) graphDiv.innerHTML = savedArt;
+        showingGitHubGraph = false;
+      }
+    });
+  }
+});
 // Draw each of the days of the commit graph as pixels
 function drawPixels() {
   const graph = document.getElementById("graph");
@@ -38,6 +86,27 @@ function setPenColors() {
     item.style.backgroundColor = item.dataset.color;
   });
 }
+
+// Theme switcher logic
+document.addEventListener('DOMContentLoaded', function() {
+  const themeToggle = document.getElementById('theme-toggle');
+  const darkLink = document.querySelector('link[href="dark.css"]');
+  let darkMode = true;
+  if (themeToggle && darkLink) {
+    themeToggle.addEventListener('click', function() {
+      darkMode = !darkMode;
+      if (darkMode) {
+        darkLink.disabled = false;
+        themeToggle.textContent = 'Switch to Light Theme';
+      } else {
+        darkLink.disabled = true;
+        themeToggle.textContent = 'Switch to Dark Theme';
+      }
+    });
+    // Set initial button text
+    themeToggle.textContent = darkLink.disabled ? 'Switch to Dark Theme' : 'Switch to Light Theme';
+  }
+});
 
 // Set the color we are drawing with
 function setColor(element) {

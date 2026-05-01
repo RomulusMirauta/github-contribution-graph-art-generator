@@ -8,15 +8,18 @@
     
     <link rel="stylesheet" href="style.css">
     <link href="prism.css" rel="stylesheet" />
+    <link rel="stylesheet" href="dark.css">
     
     <!-- import the webpage's javascript file -->
     <script src="script.js" defer></script>
     <script src="prism.js" defer></script>
+    <!-- Optionally, add a toggle for dark mode in the future. -->
   </head>  
   <body>
     <h1>
       GitHub Contribution Graph Art Generator
     </h1>
+    <button id="theme-toggle" style="position: absolute; top: 20px; right: 20px; z-index: 1000; font-size: 1.2em; padding: 0.7em 1.5em; border-radius: 8px;">Switch to Dark Theme</button>
     <div class="pen" data-color="#ebedf0"></div>
     <div class="pen" data-color="#c6e48b"></div>
     <div class="pen" data-color="#7bc96f"></div>
@@ -27,7 +30,8 @@
     </div>
     
     <form id="generation_form">
-      <label for="githublogin">GitHub Login:</label> <input type="text" name="githublogin" value="LindseyB" id="github_login" required><br>
+      <label for="githublogin">GitHub Login:</label> <input type="text" name="githublogin" value="LindseyB" id="github_login" required>
+      <button type="button" id="toggle-github-graph" style="margin-left: 10px; font-size: 1em; padding: 0.4em 1em; border-radius: 6px; vertical-align: middle;">Show Current GitHub Graph</button><br>
       <label for="maxcommitvalue">Max Commit Value:</label> <input type="number" name="maxcommitvalue" value="40" id="max_commits" min="4" required><br>
       <label for="reponame">GitHub Repo Name:</label> <input type="text" name="reponame" value="dummy" id="repo_name" required><br>
       <button type="submit">

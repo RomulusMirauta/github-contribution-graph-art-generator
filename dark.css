@@ -1,0 +1,61 @@
+/* dark.css - Dark theme for GitHub Contribution Graph Art Generator */
+body {
+    background: #181a1b;
+    color: #e0e0e0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #fafafa;
+}
+
+input, button, select, textarea {
+    background: #23272b;
+    color: #e0e0e0;
+    border: 1px solid #444;
+}
+
+button {
+    background: #23272b;
+    color: #e0e0e0;
+    border: 1px solid #444;
+    transition: background 0.2s, color 0.2s;
+}
+button:hover {
+    background: #333;
+    color: #fff;
+}
+
+pre, code {
+    background: #23272b !important;
+    color: #b5e853 !important;
+    border-radius: 4px;
+}
+
+[data-count] {
+    background: #23272b !important;
+    border: 1px solid #444 !important;
+}
+
+/* Override pixel background for dark mode, but allow pen colors to show */
+.pixel {
+    background-color: #23272b !important;
+    border: 1px solid #444 !important;
+}
+
+/* Contribution squares */
+svg rect, .contribution-graph rect {
+    stroke: #444 !important;
+}
+
+/* Custom grid styling if needed */
+.grid {
+    background: #23272b;
+}
+
+/* Adjust link colors */
+a {
+    color: #6ab0f3;
+}
+a:hover {
+    color: #a3d8ff;
+}
