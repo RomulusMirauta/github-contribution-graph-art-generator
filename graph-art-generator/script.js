@@ -96,7 +96,7 @@ function setPenColors() {
 // Theme switcher logic
 document.addEventListener('DOMContentLoaded', function() {
   const themeToggle = document.getElementById('theme-toggle');
-  const darkLink = document.querySelector('link[href="dark.css"]');
+  const darkLink = document.querySelector('link[href$="dark.css"]');
   let darkMode = true;
   if (themeToggle && darkLink) {
     const pens = document.querySelectorAll('.pen');
@@ -217,7 +217,7 @@ function generateScript(e) {
         var pixelDate = item.dataset.date;
         for(var i=0; i<mapping.commits; i++) {
           scriptString += "GIT_AUTHOR_DATE=" + pixelDate + timeString;
-          scriptString += " GIT_COMMITER_DATE=" + pixelDate + timeString;
+          scriptString += " GIT_COMMITTER_DATE=" + pixelDate + timeString;
           scriptString += commitString
         }
       }

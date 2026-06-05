@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "start": "cd get-commit-graph && npm start",
-    "setup-backend": "cd get-commit-graph && npm install"
+    "setup-backend": "cd get-commit-graph && npm install",
+    "serve-frontend": "npx http-server graph-art-generator -p 5000"
   }
 }
